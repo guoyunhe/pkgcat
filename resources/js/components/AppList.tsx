@@ -44,8 +44,6 @@ type AppListProps = {
    * application the catalog does not hold. Shown whether the filters narrowed it down or not.
    */
   emptyAction?: ReactNode
-  /** Extra controls per item, such as the favorite button. */
-  renderActions?: (app: Data.App) => ReactNode
   /** Prefix the parameters carry, on a page that shows several listings at once. */
   paramPrefix?: string
 }
@@ -62,7 +60,6 @@ export default function AppList({
   filteredEmptyMessage,
   errorMessage,
   emptyAction,
-  renderActions,
   paramPrefix = '',
 }: AppListProps) {
   const { t } = useTranslation()
@@ -151,7 +148,7 @@ export default function AppList({
         <>
           <section className={styles.grid}>
             {result.data.map((app) => (
-              <AppListItem actions={renderActions?.(app)} app={app} key={app.id} />
+              <AppListItem app={app} key={app.id} />
             ))}
           </section>
           {result.meta.lastPage > 1 && (

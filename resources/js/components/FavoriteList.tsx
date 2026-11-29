@@ -8,7 +8,6 @@ import { Link } from 'wouter'
 import { getUserFavorites } from '../services/users'
 import type { Paginated } from '../types/pagination'
 import AppListItem from './AppListItem'
-import FavoriteButton from './FavoriteButton'
 
 import styles from './FavoriteList.module.css'
 
@@ -25,8 +24,7 @@ type FavoriteListProps = {
 /**
  * Favorites of one user: the applications marked, shown as the rows the catalog listings use and
  * read one page at a time. The page of the listing is held here instead of in the address, because
- * nothing links to a page of it — a favorite is taken back on the listing itself, which then reads
- * the page it shows again.
+ * nothing links to a page of it.
  */
 export default function FavoriteList({ userId, isOwn }: FavoriteListProps) {
   const { t, i18n } = useTranslation()
@@ -34,8 +32,6 @@ export default function FavoriteList({ userId, isOwn }: FavoriteListProps) {
   const [result, setResult] = useState<Paginated<Data.App> | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  /** Bumped when a favorite is taken back, which reads the listing again. */
-  const [refresh, setRefresh] = useState(0)
 
   useEffect(() => {
     let active = true
@@ -65,7 +61,7 @@ export default function FavoriteList({ userId, isOwn }: FavoriteListProps) {
     return () => {
       active = false
     }
-  }, [i18n.language, page, refresh, t, userId])
+  }, [i18n.language, page, t, userId])
 
   return (
     <section className={styles.favorites}>
@@ -84,18 +80,7 @@ export default function FavoriteList({ userId, isOwn }: FavoriteListProps) {
         <>
           <div className={styles.grid}>
             {result.data.map((app) => (
-              <AppListItem
-                actions={
-                  <FavoriteButton
-                    appId={app.id}
-                    favorite={app.isFavorite}
-                    // The listing the reader is looking at may lose the application it just had
-                    onChange={isOwn ? () => setRefresh((value) => value + 1) : undefined}
-                  />
-                }
-                app={app}
-                key={app.id}
-              />
+              <AppListItem app={app} key={app.id} />
             ))}
           </div>
           {result.meta.lastPage > 1 && (

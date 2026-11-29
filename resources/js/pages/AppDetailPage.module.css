@@ -30,6 +30,11 @@
   margin: 6px 0 10px;
 }
 
+/* Distro icons share the rating row, pushed to its end. */
+.introDistros {
+  margin-inline-start: auto;
+}
+
 .metadata {
   border-bottom: 1px solid var(--ph-border);
   border-top: 1px solid var(--ph-border);

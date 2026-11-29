@@ -57,14 +57,13 @@ export default class AppTransformer extends BaseTransformer<App> {
       })),
       /**
        * Names of the distributions whose packages provide the application, unique and ordered by
-       * name, which the listing draws an icon from. Only the listing reads them; another response
-       * carries none.
+       * name, which the listing and the detail draw an icon from. Another response carries none.
        */
       distroNames: (this.resource.$extras.distroNames as string[] | undefined) ?? [],
       /**
        * Distributions of `distroNames` that only community or user repositories provide — an OBS
-       * project or a PPA, for instance. A listing marks them, since their packages are not part of
-       * the distribution itself.
+       * project or a PPA, for instance. The listing and the detail mark them, since their packages
+       * are not part of the distribution itself.
        */
       unofficialDistroNames:
         (this.resource.$extras.unofficialDistroNames as string[] | undefined) ?? [],

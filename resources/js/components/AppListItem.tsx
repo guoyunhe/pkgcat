@@ -1,6 +1,5 @@
 import type { Data } from '@generated/data'
 import { Group, Stack, Text, Title } from '@mantine/core'
-import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
 
@@ -14,12 +13,10 @@ import styles from './AppListItem.module.css'
 
 type AppListItemProps = {
   app: Data.App
-  /** Extra controls rendered in the rightmost column, such as the favorite button. */
-  actions?: ReactNode
 }
 
 /** A single application row: icon, localized name and summary, categories, rating and metadata. */
-export default function AppListItem({ app, actions }: AppListItemProps) {
+export default function AppListItem({ app }: AppListItemProps) {
   const { i18n } = useTranslation()
   const name = localized(app.name, i18n.language)
 
@@ -55,7 +52,6 @@ export default function AppListItem({ app, actions }: AppListItemProps) {
           />
         </Group>
       </Stack>
-      {actions && <div className={styles.actions}>{actions}</div>}
     </Group>
   )
 }

@@ -22,6 +22,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useParams } from 'wouter'
 
 import { useAuth } from '../auth'
+import AppDistroIcons from '../components/AppDistroIcons'
 import AppMergeModal from '../components/AppMergeModal'
 import AverageRating from '../components/AverageRating'
 import CategoryBadges from '../components/CategoryBadges'
@@ -176,41 +177,49 @@ export default function AppDetailPage() {
         >
           {t('detail.backToApps')}
         </Button>
-        {isAdmin && (
-          <Group gap='xs'>
-            <AppMergeModal app={app} onMerged={setApp} />
-            <Button
-              component={Link}
-              href={`/apps/${app.id}/edit`}
-              leftSection={<PencilSimpleIcon size={18} />}
-              variant='default'
-            >
-              {t('common.edit')}
-            </Button>
-            <Button
-              color='red'
-              leftSection={<TrashIcon size={18} />}
-              variant='subtle'
-              onClick={() => void remove()}
-            >
-              {t('common.delete')}
-            </Button>
-          </Group>
-        )}
+        <Group gap='xs'>
+          {/* Matches the height of the buttons it shares the row with */}
+          <FavoriteButton appId={app.id} favorite={app.isFavorite} size='input-sm' />
+          {isAdmin && (
+            <>
+              <AppMergeModal app={app} onMerged={setApp} />
+              <Button
+                component={Link}
+                href={`/apps/${app.id}/edit`}
+                leftSection={<PencilSimpleIcon size={18} />}
+                variant='default'
+              >
+                {t('common.edit')}
+              </Button>
+              <Button
+                color='red'
+                leftSection={<TrashIcon size={18} />}
+                variant='subtle'
+                onClick={() => void remove()}
+              >
+                {t('common.delete')}
+              </Button>
+            </>
+          )}
+        </Group>
       </header>
 
       <section className={styles.intro}>
         <img alt='' className={styles.icon} src={app.icon?.url ?? appTypeIcon(app.type)} />
         <div>
           <Text className={styles.eyebrow}>{t('detail.eyebrow')}</Text>
-          <Group align='center' gap='sm' wrap='nowrap'>
-            <Title order={1}>{name || app.appstreamId}</Title>
-            <FavoriteButton appId={app.id} favorite={app.isFavorite} size='xl' />
-          </Group>
-          <AverageRating count={app.reviewCount} size='lg' value={app.avgRating} />
+          <Title order={1}>{name || app.appstreamId}</Title>
           <Text c='dimmed' size='lg'>
             {localized(app.summary, i18n.language)}
           </Text>
+          <Group>
+            <AverageRating count={app.reviewCount} size='lg' value={app.avgRating} />
+            <AppDistroIcons
+              className={styles.introDistros}
+              distroNames={app.distroNames}
+              unofficialDistroNames={app.unofficialDistroNames}
+            />
+          </Group>
         </div>
       </section>
 

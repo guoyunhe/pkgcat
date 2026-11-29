@@ -1,4 +1,4 @@
-import { ActionIcon, Tooltip } from '@mantine/core'
+import { ActionIcon, Tooltip, type ActionIconProps } from '@mantine/core'
 import { HeartIcon } from '@phosphor-icons/react/Heart'
 import { useEffect, useState, type MouseEvent } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -11,7 +11,7 @@ type FavoriteButtonProps = {
   appId: number
   favorite: boolean
   onChange?: (favorite: boolean) => void
-  size?: 'sm' | 'md' | 'lg' | 'xl'
+  size?: ActionIconProps['size']
 }
 
 export default function FavoriteButton({
@@ -64,10 +64,10 @@ export default function FavoriteButton({
       <ActionIcon
         aria-label={label}
         aria-pressed={active}
-        color={active ? 'red' : 'gray'}
+        color='gray'
         loading={pending}
         size={size}
-        variant={active ? 'transparent' : 'default'}
+        variant='default'
         onClick={(event) => void toggle(event)}
       >
         <HeartIcon

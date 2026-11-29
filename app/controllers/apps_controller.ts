@@ -156,6 +156,7 @@ export default class AppsController {
     }
     const app = await appQuery.firstOrFail()
     await attachTranslations([app, ...app.addons], locale)
+    await attachDistroNames([app])
     return serialize(AppTransformer.transform(app))
   }
 

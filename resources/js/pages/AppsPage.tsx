@@ -8,7 +8,6 @@ import { Link } from 'wouter'
 import { useAuth } from '../auth'
 import AppList, { type AppFilters } from '../components/AppList'
 import AppRequestButton from '../components/AppRequestButton'
-import FavoriteButton from '../components/FavoriteButton'
 import { getApps } from '../services/apps'
 
 import styles from './AppsPage.module.css'
@@ -49,7 +48,6 @@ export default function AppsPage() {
         emptyMessage={t('common.appsNotFound')}
         filteredEmptyMessage={t('apps.filterEmpty')}
         load={readApps}
-        renderActions={(app) => <FavoriteButton appId={app.id} favorite={app.isFavorite} />}
       />
     </Container>
   )
