@@ -1,5 +1,6 @@
-import { AppShell, Button, Group, Text } from '@mantine/core'
+import { AppShell, Button, Group, Stack, Text } from '@mantine/core'
 import { GearSixIcon } from '@phosphor-icons/react/GearSix'
+import { HeartIcon } from '@phosphor-icons/react/Heart'
 import { SignInIcon } from '@phosphor-icons/react/SignIn'
 import { SignOutIcon } from '@phosphor-icons/react/SignOut'
 import { UserCircleIcon } from '@phosphor-icons/react/UserCircle'
@@ -36,9 +37,19 @@ export default function AppNavbar({ onClose }: AppNavbarProps) {
 
   return (
     <AppShell.Navbar className={styles.navbar}>
-      <div className={styles.links}>
+      <Stack className={styles.links}>
         <AppNavLinks fullWidth onNavigate={onClose} />
-      </div>
+        <Button
+          component='a'
+          href='https://ko-fi.com/guoyunhe'
+          justify='flex-start'
+          leftSection={<HeartIcon size={18} />}
+          target='_blank'
+          variant='default'
+        >
+          {t('common.donate')}
+        </Button>
+      </Stack>
       {ready ? (
         <div className={styles.account}>
           {user ? (

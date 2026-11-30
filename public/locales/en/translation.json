@@ -70,7 +70,8 @@
     "account": "Account",
     "profile": "Profile",
     "password": "Password",
-    "settings": "Settings"
+    "settings": "Settings",
+    "donate": "Donate"
   },
   "favorites": {
     "add": "Add to favorites",

@@ -1,5 +1,16 @@
-import { AppShell, ActionIcon, Burger, Button, Group, Menu, Text, TextInput } from '@mantine/core'
+import {
+  AppShell,
+  ActionIcon,
+  Burger,
+  Button,
+  Group,
+  Menu,
+  Text,
+  TextInput,
+  Tooltip,
+} from '@mantine/core'
 import { GearSixIcon } from '@phosphor-icons/react/GearSix'
+import { HeartIcon } from '@phosphor-icons/react/Heart'
 import { MagnifyingGlassIcon } from '@phosphor-icons/react/MagnifyingGlass'
 import { SignInIcon } from '@phosphor-icons/react/SignIn'
 import { SignOutIcon } from '@phosphor-icons/react/SignOut'
@@ -118,6 +129,19 @@ export default function AppHeader({ navbarOpened, onToggleNavbar }: AppHeaderPro
           {searchOpened ? <XIcon size={18} /> : <MagnifyingGlassIcon size={18} />}
         </ActionIcon>
         <Group className={styles.controls} gap='xs' wrap='nowrap'>
+          <Tooltip label={t('common.donate')} position='bottom'>
+            <ActionIcon
+              aria-label={t('common.donate')}
+              component='a'
+              href='https://ko-fi.com/guoyunhe'
+              size='lg'
+              target='_blank'
+              title={t('common.donate')}
+              variant='default'
+            >
+              <HeartIcon size={20} />
+            </ActionIcon>
+          </Tooltip>
           <AppThemeMenu />
           <LanguageMenu />
           <Group className={styles.account} gap='xs' wrap='nowrap'>
