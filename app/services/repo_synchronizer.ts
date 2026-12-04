@@ -30,6 +30,12 @@ import { compareVersions } from '#utils/version'
 
 type PackageIdentity = Pick<ExtractedPackage, 'name' | 'version' | 'release' | 'arch'>
 
+export function hasMetainfoAppdataFile(files: InferredComponent['files']) {
+  return files.some(
+    ({ path }) => path.startsWith('/usr/share/metainfo/') && path.endsWith('.appdata.xml'),
+  )
+}
+
 /**
  * Package of a repository as the application phase reads it. The packages themselves are not kept
  * in memory while a repository is synchronized, so they are read back from the catalog.
@@ -497,12 +503,13 @@ export default class RepoSynchronizer {
    * Link the applications of a repository through the metadata files its packages ship. The file
    * list of the repository names the AppStream ID of every package that carries a metadata file,
    * which links the packages to a known application. When the repository publishes no AppStream
-   * catalog (`extract`), the metadata file is read from the package as well, and an application is
-   * created only once that read succeeded: a file list announces an ID and nothing else, and an
-   * application without AppStream content is not one the catalog can show. A known application is
-   * only completed by a component that names the ID it is stored under and announces a newer
-   * version, and a component whose metadata cannot be read leaves its packages to the package name
-   * mappings.
+   * catalog (`extract`), the metadata file is read from the package as well. A metainfo
+   * `.appdata.xml` file is also read when a catalog exists, since repositories may publish the
+   * component only in that file. An application is created only once its metadata was read: a file
+   * list announces an ID and nothing else, and an application without AppStream content is not one
+   * the catalog can show. A known application is only completed by a component that names the ID it
+   * is stored under and announces a newer version, and a component whose metadata cannot be read
+   * leaves its packages to the package name mappings.
    *
    * The package names the file list assigns to an application are collected in `claimedPkgNames`,
    * which keeps the package name mappings from claiming them again.
@@ -524,22 +531,35 @@ export default class RepoSynchronizer {
     const registry = await AppRegistry.load([
       ...new Set(candidates.flatMap((component) => appstreamIdVariants(component.appstreamId))),
     ])
+    const toExtract = candidates.filter(
+      (component) => extract || hasMetainfoAppdataFile(component.files),
+    )
     // The packages that ship a metadata file are read back from the catalog, because the packages
     // of the repository were written to it instead of being kept in memory
-    const stored = extract
-      ? await Pkg.query()
-          .where('repoId', repo.id)
-          .whereIn('name', [
-            ...new Set(
-              candidates.flatMap((component) =>
-                component.files
-                  .filter((file) => pkgNames.has(file.pkgName))
-                  .map((file) => file.pkgName),
+    const stored =
+      toExtract.length > 0
+        ? await Pkg.query()
+            .where('repoId', repo.id)
+            .whereIn('name', [
+              ...new Set(
+                toExtract.flatMap((component) =>
+                  component.files
+                    .filter((file) => pkgNames.has(file.pkgName))
+                    .map((file) => file.pkgName),
+                ),
               ),
-            ),
-          ])
-          .select('id', 'name', 'type', 'arch', 'summary', 'description', 'license', 'downloadUrl')
-      : []
+            ])
+            .select(
+              'id',
+              'name',
+              'type',
+              'arch',
+              'summary',
+              'description',
+              'license',
+              'downloadUrl',
+            )
+        : []
     const byName = new Map<string, StoredPackage[]>()
     for (const pkg of stored) {
       const siblings = byName.get(pkg.name) ?? []
@@ -551,6 +571,7 @@ export default class RepoSynchronizer {
 
     for (const component of candidates) {
       const files = component.files.filter((file) => pkgNames.has(file.pkgName))
+      const readMetadata = extract || hasMetainfoAppdataFile(files)
       let app = registry.find(component.appstreamId)
       // An application that only answers to the ID as an alias keeps what it has
       const owned = !app || registry.owns(app, component.appstreamId)
@@ -560,11 +581,10 @@ export default class RepoSynchronizer {
       if (app) {
         result.linked += await this.linkInferredPackages(app, repo, files)
         for (const file of files) claimedPkgNames.add(file.pkgName)
-        if (!extract || (app.appstreamContent && app.icon)) continue
+        if (!readMetadata || (app.appstreamContent && app.icon)) continue
       }
-      // The catalog is the only source of applications of a repository that publishes one, so a
-      // metadata file the catalog omits only links packages to an application that already exists
-      if (!extract) continue
+      // The catalog is the only source for other applications of a repository that publishes one
+      if (!readMetadata) continue
       if (!owned) continue
 
       const metadata = this.inferredFile(component, byName)
