@@ -195,7 +195,7 @@ export default class AppsController {
     const payload = await request.validateUsing(appValidator)
 
     const { appstreamIdAliases, pkgNames, name, summary, ...attributes } = payload
-    const app = await App.create(attributes)
+    const app = await App.create({ ...attributes, deprecated: attributes.deprecated ?? false })
     await this.syncAliases(app, appstreamIdAliases)
     await this.syncPkgNames(app, pkgNames)
     await replaceTranslations(app, name, summary)
@@ -209,7 +209,10 @@ export default class AppsController {
     const payload = await request.validateUsing(appValidator, { meta: { appId: app.id } })
 
     const { appstreamIdAliases, pkgNames, name, summary, ...attributes } = payload
+    const deprecatedChanged =
+      attributes.deprecated !== undefined && attributes.deprecated !== app.deprecated
     await app.merge(attributes).save()
+    if (deprecatedChanged) await Distro.refreshCounts()
     await this.syncAliases(app, appstreamIdAliases)
     await this.syncPkgNames(app, pkgNames)
     await replaceTranslations(app, name, summary)

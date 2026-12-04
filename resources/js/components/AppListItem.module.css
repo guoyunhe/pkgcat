@@ -18,6 +18,15 @@
   width: var(--icon-size);
 }
 
+.item[data-deprecated] .icon {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+.item[data-deprecated] .link {
+  color: var(--mantine-color-dimmed);
+}
+
 .link {
   align-items: center;
   color: inherit;

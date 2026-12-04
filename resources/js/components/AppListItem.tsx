@@ -1,5 +1,5 @@
 import type { Data } from '@generated/data'
-import { Group, Stack, Text, Title } from '@mantine/core'
+import { Badge, Group, Stack, Text, Title } from '@mantine/core'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
 
@@ -17,11 +17,15 @@ type AppListItemProps = {
 
 /** A single application row: icon, localized name and summary, categories, rating and metadata. */
 export default function AppListItem({ app }: AppListItemProps) {
-  const { i18n } = useTranslation()
+  const { t, i18n } = useTranslation()
   const name = localized(app.name, i18n.language)
 
   return (
-    <Group component='article' className={styles.item}>
+    <Group
+      component='article'
+      className={styles.item}
+      data-deprecated={app.deprecated || undefined}
+    >
       <Link aria-label={name} className={styles.iconLink} href={`/apps/${app.id}`}>
         <img alt='' className={styles.icon} src={app.icon?.url ?? appTypeIcon(app.type)} />
       </Link>
@@ -43,6 +47,7 @@ export default function AppListItem({ app }: AppListItemProps) {
         </Title>
         <Text c='dimmed'>{localized(app.summary, i18n.language)}</Text>
         <Group>
+          {app.deprecated && <Badge color='gray'>{t('common.deprecated')}</Badge>}
           <AverageRating count={app.reviewCount} value={app.avgRating} />
           <CategoryBadges categories={app.categories} />
           <AppDistroIcons

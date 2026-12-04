@@ -15,6 +15,7 @@ export type AppPayload = {
    * it.
    */
   type: string
+  deprecated?: boolean
   version?: string
   license?: string
   homepage?: string

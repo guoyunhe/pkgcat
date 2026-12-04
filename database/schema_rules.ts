@@ -1,5 +1,20 @@
 import type { ColumnInfo, SchemaRules } from '@adonisjs/lucid/types/schema_generator'
 
+function booleanColumn() {
+  return {
+    tsType: 'boolean',
+    decorators: [
+      {
+        name: '@column',
+        args: {
+          prepare: (value: boolean | null) => (value === null ? null : Number(value)),
+          consume: (value: boolean | number | null) => (value === null ? null : Boolean(value)),
+        },
+      },
+    ],
+  } satisfies ColumnInfo
+}
+
 /**
  * Factory for JSON column rules. Returns a `ColumnInfo` with JSON serialize/deserialize decorators
  * and the given TS type.
@@ -20,6 +35,9 @@ function jsonColumn(tsType: string): ColumnInfo {
 }
 
 export default {
+  types: {
+    boolean: booleanColumn(),
+  },
   tables: {
     apps: {
       columns: {

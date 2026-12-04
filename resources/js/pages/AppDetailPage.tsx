@@ -204,6 +204,12 @@ export default function AppDetailPage() {
         </Group>
       </header>
 
+      {app.deprecated && (
+        <Alert color='yellow' mb='xl' title={t('common.deprecated')}>
+          {t('detail.deprecatedNotice')}
+        </Alert>
+      )}
+
       <section className={styles.intro}>
         <img alt='' className={styles.icon} src={app.icon?.url ?? appTypeIcon(app.type)} />
         <div>

@@ -193,6 +193,7 @@ export const appValidator = vine.create({
   name: localizedText(),
   summary: localizedText(),
   type: vine.enum(appTypes),
+  deprecated: vine.boolean().optional(),
   version: vine.string().parse(emptyToNull).trim().maxLength(255).nullable(),
   license: vine.string().parse(emptyToNull).trim().maxLength(255).nullable(),
   homepage: vine.string().parse(emptyToNull).trim().maxLength(255).nullable(),

@@ -2,6 +2,7 @@ import type { Data } from '@generated/data'
 import {
   Alert,
   Button,
+  Checkbox,
   Container,
   Group,
   Input,
@@ -45,6 +46,7 @@ function emptyForm(language: string): AppPayload {
     name: { [language]: '' },
     summary: { [language]: '' },
     type: 'desktop-application',
+    deprecated: false,
     version: '',
     license: '',
     homepage: '',
@@ -64,6 +66,7 @@ function formFromApp(app: Data.App): AppPayload {
     name: app.name,
     summary: app.summary,
     type: app.type,
+    deprecated: app.deprecated,
     version: app.version ?? '',
     license: app.license ?? '',
     homepage: app.homepage ?? '',
@@ -355,6 +358,12 @@ export default function AppFormPage() {
         <AppTypeSelect
           value={form.type}
           onChange={(value) => setForm({ ...form, type: value ?? form.type })}
+        />
+        <Checkbox
+          checked={form.deprecated ?? false}
+          description={t('form.deprecatedHint')}
+          label={t('common.deprecated')}
+          onChange={(event) => setForm({ ...form, deprecated: event.currentTarget.checked })}
         />
         <TextInput
           label={t('common.version')}

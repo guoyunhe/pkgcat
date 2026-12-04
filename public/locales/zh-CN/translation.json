@@ -35,6 +35,7 @@
     "notSpecified": "未指定",
     "name": "名称",
     "type": "类型",
+    "deprecated": "已弃用",
     "packageFormat": "包格式",
     "version": "版本",
     "summary": "简介",
@@ -200,7 +201,8 @@
     "appstreamMetadata": "AppStream 元数据",
     "noPackages": "暂无可用软件包。",
     "distros": "支持的发行版",
-    "noDistros": "没有发行版提供该应用。"
+    "noDistros": "没有发行版提供该应用。",
+    "deprecatedNotice": "该应用已弃用。"
   },
   "form": {
     "saveError": "无法保存应用",
@@ -213,6 +215,7 @@
     "iconUploadError": "无法上传图标",
     "editingLanguage": "编辑语言",
     "localizedRequired": "名称与简介至少需要填写一种语言。",
+    "deprecatedHint": "已弃用的应用不会计入发行版的应用数量。",
     "appstreamIdAliasesHint": "该应用以前使用过的 AppStream ID。合并应用时会自动登记被合并条目的 ID，使软件源中仍在使用该 ID 的软件包关联到这里。",
     "pkgNamesHint": "没有 AppStream 元数据的软件包将按包名关联到本应用，例如 vlc；如需限定包格式可写 deb:vlc 或 rpm:vlc。",
     "appstreamUrl": "AppStream URL",

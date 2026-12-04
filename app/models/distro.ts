@@ -101,7 +101,7 @@ export default class Distro extends DistroSchema {
    * (`pkg_count` and `app_count`): the packages of the repositories serving the distribution, and
    * the applications those packages provide — counted apart, because an application may be provided
    * by the packages of several repositories and belongs to the distribution once. Only the desktop
-   * applications are counted (see `countedAppType`).
+   * applications that are not deprecated are counted (see `countedAppType`).
    *
    * Several repositories serve the same distribution — the release and its updates are published
    * apart — and hold packages of the same name, so packages are counted by name and each package
@@ -125,6 +125,7 @@ export default class Distro extends DistroSchema {
         .join('app_pkgs', 'app_pkgs.pkg_id', 'pkgs.id')
         .join('apps', 'apps.id', 'app_pkgs.app_id')
         .where('apps.type', countedAppType)
+        .where('apps.deprecated', false)
         .select('distro_repos.distro_id')
         .countDistinct('app_pkgs.app_id as appCount')
         .groupBy('distro_repos.distro_id'),
