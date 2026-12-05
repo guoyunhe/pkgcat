@@ -8,6 +8,7 @@ import { appTypeIcon } from '../utils/appTypes'
 import AppDistroIcons from './AppDistroIcons'
 import AverageRating from './AverageRating'
 import CategoryBadges from './CategoryBadges'
+import ProgrammingLanguage from './ProgrammingLanguage'
 
 import styles from './AppListItem.module.css'
 
@@ -50,6 +51,11 @@ export default function AppListItem({ app }: AppListItemProps) {
           {app.deprecated && <Badge color='gray'>{t('common.deprecated')}</Badge>}
           <AverageRating count={app.reviewCount} value={app.avgRating} />
           <CategoryBadges categories={app.categories} />
+          {app.programmingLanguage && (
+            <Text c='dimmed' component='div' size='sm'>
+              <ProgrammingLanguage code={app.programmingLanguage} iconSize={18} />
+            </Text>
+          )}
           <AppDistroIcons
             className={styles.distros}
             distroNames={app.distroNames}
