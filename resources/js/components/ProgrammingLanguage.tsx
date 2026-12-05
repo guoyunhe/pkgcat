@@ -1,4 +1,4 @@
-import { Group } from '@mantine/core'
+import { Badge } from '@mantine/core'
 
 import {
   findProgrammingLanguage,
@@ -7,18 +7,18 @@ import {
 
 type ProgrammingLanguageProps = {
   code: string
-  iconSize?: number
 }
 
-export default function ProgrammingLanguage({ code, iconSize = 20 }: ProgrammingLanguageProps) {
+export default function ProgrammingLanguage({ code }: ProgrammingLanguageProps) {
   const language = findProgrammingLanguage(code)
-  if (!language) return code
-
-  const icon = programmingLanguageIcon(language.code)
+  const icon = language && programmingLanguageIcon(language.code)
   return (
-    <Group gap='xs' wrap='nowrap'>
-      {icon && <img alt='' height={iconSize} src={icon} width={iconSize} />}
-      <span>{language.name}</span>
-    </Group>
+    <Badge
+      leftSection={icon && <img alt='' height={14} src={icon} width={14} />}
+      tt='none'
+      variant='light'
+    >
+      {language?.name ?? code}
+    </Badge>
   )
 }
