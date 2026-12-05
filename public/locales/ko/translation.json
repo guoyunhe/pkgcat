@@ -39,6 +39,7 @@
     "version": "버전",
     "summary": "요약",
     "license": "라이선스",
+    "programmingLanguage": "프로그래밍 언어",
     "homepage": "홈페이지",
     "source": "소스",
     "architecture": "아키텍처",

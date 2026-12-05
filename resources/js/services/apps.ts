@@ -18,6 +18,7 @@ export type AppPayload = {
   deprecated?: boolean
   version?: string
   license?: string
+  programmingLanguage?: string
   homepage?: string
   appstreamId?: string
   /** Historical AppStream IDs of the application; omitted keeps the stored aliases. */

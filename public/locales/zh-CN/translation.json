@@ -40,6 +40,7 @@
     "version": "版本",
     "summary": "简介",
     "license": "许可证",
+    "programmingLanguage": "编程语言",
     "homepage": "主页",
     "source": "来源",
     "architecture": "架构",

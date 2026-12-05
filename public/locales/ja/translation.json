@@ -39,6 +39,7 @@
     "version": "バージョン",
     "summary": "概要",
     "license": "ライセンス",
+    "programmingLanguage": "プログラミング言語",
     "homepage": "ホームページ",
     "source": "ソース",
     "architecture": "アーキテクチャ",

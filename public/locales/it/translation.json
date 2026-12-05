@@ -39,6 +39,7 @@
     "version": "Versione",
     "summary": "Riassunto",
     "license": "Licenza",
+    "programmingLanguage": "Linguaggio di programmazione",
     "homepage": "Sito web",
     "source": "Sorgente",
     "architecture": "Architettura",

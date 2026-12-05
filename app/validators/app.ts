@@ -14,6 +14,8 @@ import {
   positiveInteger,
 } from '#utils/query_params'
 
+import { isProgrammingLanguageCode } from '../../shared/programming_languages.js'
+
 type LocalizedText = Record<string, string>
 
 /**
@@ -89,6 +91,16 @@ const localizedTextRule = vine.createRule((value, _options, field) => {
 })
 
 const localizedText = () => vine.record(vine.string()).use(localizedTextRule())
+
+const knownProgrammingLanguage = vine.createRule((value, _options, field) => {
+  if (typeof value === 'string' && !isProgrammingLanguageCode(value)) {
+    field.report(
+      'The {{ field }} field must be a supported programming language code',
+      'knownProgrammingLanguage',
+      field,
+    )
+  }
+})
 
 /** Application being edited, which is allowed to keep the AppStream IDs it already has. */
 function editedAppId(field: { meta?: unknown }) {
@@ -196,6 +208,13 @@ export const appValidator = vine.create({
   deprecated: vine.boolean().optional(),
   version: vine.string().parse(emptyToNull).trim().maxLength(255).nullable(),
   license: vine.string().parse(emptyToNull).trim().maxLength(255).nullable(),
+  programmingLanguage: vine
+    .string()
+    .parse(emptyToNull)
+    .trim()
+    .maxLength(255)
+    .use(knownProgrammingLanguage())
+    .nullable(),
   homepage: vine.string().parse(emptyToNull).trim().maxLength(255).nullable(),
   appstreamId: vine
     .string()

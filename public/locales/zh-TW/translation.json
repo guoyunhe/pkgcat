@@ -39,6 +39,7 @@
     "version": "版本",
     "summary": "簡介",
     "license": "授權條款",
+    "programmingLanguage": "程式語言",
     "homepage": "首頁",
     "source": "來源",
     "architecture": "架構",

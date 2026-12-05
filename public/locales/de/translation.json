@@ -39,6 +39,7 @@
     "version": "Version",
     "summary": "Zusammenfassung",
     "license": "Lizenz",
+    "programmingLanguage": "Programmiersprache",
     "homepage": "Webseite",
     "source": "Quelle",
     "architecture": "Architektur",

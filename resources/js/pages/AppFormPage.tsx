@@ -24,6 +24,10 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Redirect, useLocation, useParams } from 'wouter'
 
+import {
+  programmingLanguageIcon,
+  programmingLanguages,
+} from '../../../shared/programming_languages'
 import { useAuth } from '../auth'
 import AppTypeSelect from '../components/AppTypeSelect'
 import ImageUpload from '../components/ImageUpload'
@@ -41,6 +45,15 @@ import { formatPkgNameMapping, parsePkgNameMapping } from '../utils/pkgNames'
 
 import styles from './AppFormPage.module.css'
 
+const programmingLanguageOptions = programmingLanguages.map(({ code, name }) => ({
+  code,
+  icon: programmingLanguageIcon(code),
+  label: name,
+  value: code,
+}))
+
+type ProgrammingLanguageOption = (typeof programmingLanguageOptions)[number]
+
 function emptyForm(language: string): AppPayload {
   return {
     name: { [language]: '' },
@@ -49,6 +62,7 @@ function emptyForm(language: string): AppPayload {
     deprecated: false,
     version: '',
     license: '',
+    programmingLanguage: '',
     homepage: '',
     appstreamId: '',
     appstreamIdAliases: [],
@@ -69,6 +83,7 @@ function formFromApp(app: Data.App): AppPayload {
     deprecated: app.deprecated,
     version: app.version ?? '',
     license: app.license ?? '',
+    programmingLanguage: app.programmingLanguage ?? '',
     homepage: app.homepage ?? '',
     appstreamId: app.appstreamId ?? '',
     appstreamIdAliases: app.appstreamIdAliases,
@@ -108,6 +123,9 @@ export default function AppFormPage() {
     [form.name, form.summary],
   )
   const languages = useMemo(() => languageOptions(usedLanguages), [usedLanguages])
+  const selectedProgrammingLanguage = programmingLanguageOptions.find(
+    ({ value }) => value === form.programmingLanguage,
+  )
   const editingLanguage =
     chosenLanguage && languages.some((option) => option.value === chosenLanguage)
       ? chosenLanguage
@@ -374,6 +392,28 @@ export default function AppFormPage() {
           label={t('common.license')}
           value={form.license ?? ''}
           onChange={(event) => setForm({ ...form, license: event.currentTarget.value })}
+        />
+        <Select
+          clearable
+          data={programmingLanguageOptions}
+          leftSection={
+            selectedProgrammingLanguage?.icon ? (
+              <img alt='' height={18} src={selectedProgrammingLanguage.icon} width={18} />
+            ) : null
+          }
+          label={t('common.programmingLanguage')}
+          renderOption={({ option }) => {
+            const { icon } = option as ProgrammingLanguageOption
+            return (
+              <Group gap='xs' wrap='nowrap'>
+                {icon && <img alt='' height={18} src={icon} width={18} />}
+                <span>{option.label}</span>
+              </Group>
+            )
+          }}
+          searchable
+          value={form.programmingLanguage || null}
+          onChange={(value) => setForm({ ...form, programmingLanguage: value ?? '' })}
         />
         <TextInput
           label={t('common.homepage')}

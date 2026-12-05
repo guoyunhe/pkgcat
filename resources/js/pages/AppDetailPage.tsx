@@ -21,6 +21,10 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useParams } from 'wouter'
 
+import {
+  findProgrammingLanguage,
+  programmingLanguageIcon,
+} from '../../../shared/programming_languages'
 import { useAuth } from '../auth'
 import AppDistroIcons from '../components/AppDistroIcons'
 import AppMergeModal from '../components/AppMergeModal'
@@ -112,6 +116,10 @@ export default function AppDetailPage() {
   }
 
   const name = localized(app.name, i18n.language)
+  const programmingLanguage = app.programmingLanguage
+    ? findProgrammingLanguage(app.programmingLanguage)
+    : undefined
+  const programmingIcon = programmingLanguage && programmingLanguageIcon(programmingLanguage.code)
   const description = resolveDescription(component, i18n.language)
   const screenshots = selectScreenshots(component?.screenshots ?? [], i18n.language)
   const isAdmin = user?.role === 'admin'
@@ -237,6 +245,19 @@ export default function AppDetailPage() {
         <DataList.Item>
           <DataList.ItemLabel>{t('common.license')}</DataList.ItemLabel>
           <DataList.ItemValue>{app.license ?? t('common.notSpecified')}</DataList.ItemValue>
+        </DataList.Item>
+        <DataList.Item>
+          <DataList.ItemLabel>{t('common.programmingLanguage')}</DataList.ItemLabel>
+          <DataList.ItemValue>
+            {programmingLanguage ? (
+              <Group gap='xs' wrap='nowrap'>
+                {programmingIcon && <img alt='' height={20} src={programmingIcon} width={20} />}
+                <span>{programmingLanguage.name}</span>
+              </Group>
+            ) : (
+              (app.programmingLanguage ?? t('common.notSpecified'))
+            )}
+          </DataList.ItemValue>
         </DataList.Item>
         <DataList.Item>
           <DataList.ItemLabel>{t('common.appstreamId')}</DataList.ItemLabel>

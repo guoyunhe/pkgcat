@@ -15,6 +15,7 @@ export default class AppTransformer extends BaseTransformer<App> {
         'deprecated',
         'version',
         'license',
+        'programmingLanguage',
         'homepage',
         'appstreamId',
         'appstreamUrl',
