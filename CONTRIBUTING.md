@@ -44,5 +44,6 @@ but are not queried. Pass an application ID to update just one application. Set 
 GitHub token if the unauthenticated API rate limit is too low. The `AppReleaseSync` queue job
 accepts `{ appId: number | null }` for the same operation. Each app is checked at most once per
 seven days, including failed checks; the check time is stored before the request.
+The scheduler runs the release sync daily at 05:00.
 The app editor can select a source platform or leave it automatic. A selected platform must match
 the repository host; Gitea and Forgejo may be selected interchangeably on their supported hosts.

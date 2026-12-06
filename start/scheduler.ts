@@ -16,6 +16,7 @@
 |
 */
 
+import AppReleaseSync from '#jobs/app_release_sync'
 import DistroCount from '#jobs/distro_count'
 import RepoCount from '#jobs/repo_count'
 import RepoImport from '#jobs/repo_import'
@@ -36,3 +37,5 @@ await RepoSync.schedule({ name: null, arch: null, force: false })
   .id('repo-sync')
   .cron('0 4 * * *')
   .run()
+
+await AppReleaseSync.schedule({ appId: null }).id('app-release-sync').cron('0 5 * * *').run()
