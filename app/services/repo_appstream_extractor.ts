@@ -881,9 +881,9 @@ export default class RepoAppstreamExtractor {
       description: localizedNodes(record.Description),
       project_license: record.ProjectLicense,
       categories: categories.length > 0 ? { category: categories } : undefined,
-      url: record.Url?.homepage
-        ? { '#text': record.Url.homepage, '@_type': 'homepage' }
-        : undefined,
+      url: Object.entries(record.Url ?? {})
+        .filter(([, value]) => typeof value === 'string' && value.trim())
+        .map(([type, value]) => ({ '#text': value, '@_type': type })),
       releases: version ? { release: { '@_version': version } } : undefined,
       icon:
         icon.length > 0

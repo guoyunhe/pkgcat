@@ -50,6 +50,7 @@ export default await Env.create(new URL('../', import.meta.url), {
   */
   OBS_USER: Env.schema.string.optional(),
   OBS_PASSWORD: Env.schema.secret.optional(),
+  GITHUB_TOKEN: Env.schema.secret.optional(),
 
   /*
   |----------------------------------------------------------

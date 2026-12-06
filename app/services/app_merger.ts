@@ -229,7 +229,14 @@ async function moveSharedRows(
  */
 function mergeMetadata(target: App, source: App) {
   if (!target.appstreamId && source.appstreamId) target.appstreamId = source.appstreamId
-  if (!target.version && source.version) target.version = source.version
+  if (!target.version && source.version) {
+    target.version = source.version
+    target.releasedAt = source.releasedAt
+  }
+  if (!target.sourceRepo && source.sourceRepo) {
+    target.sourceRepo = source.sourceRepo
+    target.sourcePlatform = target.sourcePlatform ?? source.sourcePlatform
+  }
   if (!target.license && source.license) target.license = source.license
   if (!target.homepage && source.homepage) target.homepage = source.homepage
   if (!target.appstreamUrl && source.appstreamUrl) target.appstreamUrl = source.appstreamUrl

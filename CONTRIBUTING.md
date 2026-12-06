@@ -33,3 +33,16 @@ node ace repo:sync
 ```bash
 pnpm dev
 ```
+
+## Application releases
+
+Run `node ace app:release-sync` to backfill source repositories from stored AppStream metadata and
+update versions and release dates from releases (or tags when no release exists) on GitHub, GitLab,
+Gitea and Forgejo. Supported hosts are github.com, gitlab.com, gitlab.gnome.org,
+gitlab.freedesktop.org, invent.kde.org, gitea.com and codeberg.org. Other forge URLs are retained
+but are not queried. Pass an application ID to update just one application. Set `GITHUB_TOKEN` to a
+GitHub token if the unauthenticated API rate limit is too low. The `AppReleaseSync` queue job
+accepts `{ appId: number | null }` for the same operation. Each app is checked at most once per
+seven days, including failed checks; the check time is stored before the request.
+The app editor can select a source platform or leave it automatic. A selected platform must match
+the repository host; Gitea and Forgejo may be selected interchangeably on their supported hosts.

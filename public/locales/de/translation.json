@@ -210,6 +210,10 @@
     "noPackages": "Keine Pakete verfügbar."
   },
   "form": {
+    "sourceRepo": "Quellcode-Repository-URL",
+    "sourcePlatform": "Quellcode-Plattform",
+    "sourcePlatformAutomatic": "Automatisch",
+    "sourcePlatformHint": "Für die Versionsprüfung muss der unterstützte Host zur gewählten Plattform passen.",
     "saveError": "Die Anwendung konnte nicht gespeichert werden",
     "icon": "Symbol",
     "iconDrop": "Zum Hochladen ablegen oder klicken",

@@ -28,6 +28,7 @@ import {
   programmingLanguageIcon,
   programmingLanguages,
 } from '../../../shared/programming_languages'
+import { sourcePlatforms, type SourcePlatform } from '../../../shared/source_platforms'
 import { useAuth } from '../auth'
 import AppTypeSelect from '../components/AppTypeSelect'
 import ImageUpload from '../components/ImageUpload'
@@ -54,6 +55,13 @@ const programmingLanguageOptions = programmingLanguages.map(({ code, name }) => 
 
 type ProgrammingLanguageOption = (typeof programmingLanguageOptions)[number]
 
+const sourcePlatformNames: Record<SourcePlatform, string> = {
+  github: 'GitHub',
+  gitlab: 'GitLab',
+  gitea: 'Gitea',
+  forgejo: 'Forgejo',
+}
+
 function emptyForm(language: string): AppPayload {
   return {
     name: { [language]: '' },
@@ -64,6 +72,8 @@ function emptyForm(language: string): AppPayload {
     license: '',
     programmingLanguage: '',
     homepage: '',
+    sourceRepo: '',
+    sourcePlatform: null,
     appstreamId: '',
     appstreamIdAliases: [],
     pkgNames: [],
@@ -85,6 +95,8 @@ function formFromApp(app: Data.App): AppPayload {
     license: app.license ?? '',
     programmingLanguage: app.programmingLanguage ?? '',
     homepage: app.homepage ?? '',
+    sourceRepo: app.sourceRepo ?? '',
+    sourcePlatform: app.sourcePlatform ?? null,
     appstreamId: app.appstreamId ?? '',
     appstreamIdAliases: app.appstreamIdAliases,
     pkgNames: app.pkgNames,
@@ -225,6 +237,8 @@ export default function AppFormPage() {
         version: fields.version ?? current.version,
         license: fields.license ?? current.license,
         homepage: fields.homepage ?? current.homepage,
+        sourceRepo: fields.sourceRepo ?? current.sourceRepo,
+        sourcePlatform: fields.sourcePlatform ?? current.sourcePlatform,
         appstreamId: fields.appstreamId ?? current.appstreamId,
       }))
     } catch (reason) {
@@ -419,6 +433,20 @@ export default function AppFormPage() {
           label={t('common.homepage')}
           value={form.homepage ?? ''}
           onChange={(event) => setForm({ ...form, homepage: event.currentTarget.value })}
+        />
+        <TextInput
+          label={t('form.sourceRepo')}
+          value={form.sourceRepo ?? ''}
+          onChange={(event) => setForm({ ...form, sourceRepo: event.currentTarget.value })}
+        />
+        <Select
+          clearable
+          data={sourcePlatforms.map((value) => ({ value, label: sourcePlatformNames[value] }))}
+          description={t('form.sourcePlatformHint')}
+          label={t('form.sourcePlatform')}
+          placeholder={t('form.sourcePlatformAutomatic')}
+          value={form.sourcePlatform ?? null}
+          onChange={(value) => setForm({ ...form, sourcePlatform: value })}
         />
         <TextInput
           label={t('common.appstreamId')}

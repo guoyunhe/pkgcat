@@ -8,7 +8,7 @@ import { BaseModel, column } from '@adonisjs/lucid/orm'
 import { DateTime } from 'luxon'
 
 export class AppSchema extends BaseModel {
-  static $columns = ['appstreamContent', 'appstreamId', 'appstreamUrl', 'createdAt', 'deprecated', 'desktopContent', 'desktopUrl', 'homepage', 'iconId', 'id', 'license', 'programmingLanguage', 'type', 'updatedAt', 'version'] as const
+  static $columns = ['appstreamContent', 'appstreamId', 'appstreamUrl', 'createdAt', 'deprecated', 'desktopContent', 'desktopUrl', 'homepage', 'iconId', 'id', 'license', 'programmingLanguage', 'releaseCheckedAt', 'releasedAt', 'sourcePlatform', 'sourceRepo', 'type', 'updatedAt', 'version'] as const
   $columns = AppSchema.$columns
   @column()
   declare appstreamContent: string | null
@@ -34,6 +34,14 @@ export class AppSchema extends BaseModel {
   declare license: string | null
   @column()
   declare programmingLanguage: string | null
+  @column.dateTime()
+  declare releaseCheckedAt: DateTime | null
+  @column.dateTime()
+  declare releasedAt: DateTime | null
+  @column()
+  declare sourcePlatform: string | null
+  @column()
+  declare sourceRepo: string | null
   @column()
   declare type: string
   @column.dateTime({ autoCreate: true, autoUpdate: true })

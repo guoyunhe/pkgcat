@@ -210,6 +210,10 @@
     "noPackages": "사용할 수 있는 패키지가 없습니다."
   },
   "form": {
+    "sourceRepo": "소스 저장소 URL",
+    "sourcePlatform": "소스 플랫폼",
+    "sourcePlatformAutomatic": "자동",
+    "sourcePlatformHint": "릴리스 확인에는 선택한 플랫폼에 맞는 지원 호스트가 필요합니다.",
     "saveError": "앱을 저장할 수 없습니다",
     "icon": "아이콘",
     "iconDrop": "놓거나 클릭해서 업로드",

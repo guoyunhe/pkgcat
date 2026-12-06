@@ -210,6 +210,10 @@
     "noPackages": "No hay paquetes disponibles."
   },
   "form": {
+    "sourceRepo": "URL del repositorio de código fuente",
+    "sourcePlatform": "Plataforma de código fuente",
+    "sourcePlatformAutomatic": "Automática",
+    "sourcePlatformHint": "La comprobación de versiones requiere un servidor compatible con la plataforma seleccionada.",
     "saveError": "No se pudo guardar la aplicación",
     "icon": "Icono",
     "iconDrop": "Arrastra o haz clic para subir",

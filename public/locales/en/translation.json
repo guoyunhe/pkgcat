@@ -218,6 +218,10 @@
     "deprecatedNotice": "This application is deprecated."
   },
   "form": {
+    "sourceRepo": "Source repository URL",
+    "sourcePlatform": "Source platform",
+    "sourcePlatformAutomatic": "Automatic",
+    "sourcePlatformHint": "Release checks require a supported host matching the selected platform.",
     "saveError": "Unable to save application",
     "icon": "Icon",
     "iconDrop": "Drop or click to upload",

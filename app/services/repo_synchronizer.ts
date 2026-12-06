@@ -8,6 +8,7 @@ import Pkg from '#models/pkg'
 import type Repo from '#models/repo'
 import { mappedAppId } from '#services/app_pkg_names'
 import AppRegistry from '#services/app_registry'
+import { appstreamSource } from '#services/app_source'
 import { attachTranslations, localizedTexts, replaceTranslations } from '#services/app_translations'
 import RepoAppstreamExtractor, {
   appstreamHomepage,
@@ -359,11 +360,21 @@ export default class RepoSynchronizer {
       if (!imported) {
         result.skipped += 1
       } else {
+        const source = appstreamSource(entry.component)
+        const version = appstreamVersion(entry.component)
+        if (app.version !== version) app.releasedAt = null
         app.merge({
           type: canonicalAppType(entry.component.type),
-          version: appstreamVersion(entry.component),
+          version,
           license: entry.component.projectLicense ?? null,
           homepage: appstreamHomepage(entry.component),
+          ...(source.sourceRepo
+            ? {
+                ...source,
+                sourcePlatform:
+                  source.sourceRepo === app.sourceRepo ? app.sourcePlatform : source.sourcePlatform,
+              }
+            : {}),
           appstreamContent: entry.content,
         })
         app.appstreamId = entry.appstreamId
@@ -618,6 +629,7 @@ export default class RepoSynchronizer {
             version: appstreamVersion(extracted.component),
             license: extracted.component.projectLicense ?? null,
             homepage: appstreamHomepage(extracted.component),
+            ...appstreamSource(extracted.component),
             appstreamContent: extracted.content,
           })
           await replaceTranslations(app, extracted.component.name, extracted.component.summary)
@@ -630,11 +642,23 @@ export default class RepoSynchronizer {
           !app.appstreamContent &&
           appstreamVersionIsNewer(app, appstreamVersion(extracted.component))
         ) {
+          const source = appstreamSource(extracted.component)
+          const version = appstreamVersion(extracted.component)
+          if (app.version !== version) app.releasedAt = null
           await app.merge({
             type: canonicalAppType(extracted.component.type),
-            version: appstreamVersion(extracted.component),
+            version,
             license: extracted.component.projectLicense ?? app.license,
             homepage: appstreamHomepage(extracted.component) ?? app.homepage,
+            ...(source.sourceRepo
+              ? {
+                  ...source,
+                  sourcePlatform:
+                    source.sourceRepo === app.sourceRepo
+                      ? app.sourcePlatform
+                      : source.sourcePlatform,
+                }
+              : {}),
             appstreamContent: extracted.content,
           })
           await app.save()

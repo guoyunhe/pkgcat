@@ -4,6 +4,7 @@ import { Exception } from '@adonisjs/core/exceptions'
 import { parseAppStreamComponent, type Component, type Localized } from '@guoyunhe/appstream'
 
 import { canonicalLocale, localeRank } from '#services/app_locales'
+import { appstreamSource } from '#services/app_source'
 import {
   appstreamHomepage,
   appstreamVersion,
@@ -110,6 +111,8 @@ export type AppStreamFields = {
   version: string | null
   license: string | null
   homepage: string | null
+  sourcePlatform: string | null
+  sourceRepo: string | null
   appstreamId: string | null
 }
 
@@ -134,6 +137,7 @@ export function appStreamFields(content: string): AppStreamFields | null {
     version: appstreamVersion(component),
     license: component.projectLicense?.trim() || null,
     homepage: appstreamHomepage(component),
+    ...appstreamSource(component),
     appstreamId: canonicalAppstreamId(component.id) || null,
   }
 }

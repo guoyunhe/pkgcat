@@ -210,6 +210,10 @@
     "noPackages": "Aucun paquet disponible."
   },
   "form": {
+    "sourceRepo": "URL du dépôt de code source",
+    "sourcePlatform": "Plateforme du code source",
+    "sourcePlatformAutomatic": "Automatique",
+    "sourcePlatformHint": "La vérification des versions nécessite un hôte pris en charge correspondant à la plateforme choisie.",
     "saveError": "Impossible d’enregistrer l’application",
     "icon": "Icône",
     "iconDrop": "Déposez ou cliquez pour téléverser",

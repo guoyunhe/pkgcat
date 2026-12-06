@@ -1,5 +1,6 @@
-import { belongsTo, hasMany, manyToMany } from '@adonisjs/lucid/orm'
+import { belongsTo, column, hasMany, manyToMany } from '@adonisjs/lucid/orm'
 import type { BelongsTo, HasMany, ManyToMany } from '@adonisjs/lucid/types/relations'
+import type { DateTime } from 'luxon'
 
 import { AppSchema } from '#database/schema'
 import AppAlias from '#models/app_alias'
@@ -13,6 +14,18 @@ import User from '#models/user'
 import { searchScope } from '#utils/search'
 
 export default class App extends AppSchema {
+  @column()
+  declare sourcePlatform: string | null
+
+  @column()
+  declare sourceRepo: string | null
+
+  @column.dateTime()
+  declare releasedAt: DateTime | null
+
+  @column.dateTime()
+  declare releaseCheckedAt: DateTime | null
+
   @belongsTo(() => Image, { foreignKey: 'iconId' })
   declare icon: BelongsTo<typeof Image>
 

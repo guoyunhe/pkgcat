@@ -11,6 +11,7 @@ import { attachDistroNames } from '#services/app_distros'
 import { fallbackLocale } from '#services/app_locales'
 import { mergeApps } from '#services/app_merger'
 import { pkgNameKey, type PkgNameMapping } from '#services/app_pkg_names'
+import { appSource } from '#services/app_source'
 import { attachTranslations, replaceTranslations } from '#services/app_translations'
 import { appStreamFields, fetchAppStream } from '#services/appstream_import'
 import { appstreamIdKey, canonicalAppstreamId } from '#services/repo_appstream_extractor'
@@ -194,8 +195,24 @@ export default class AppsController {
   async store({ request, response, serialize }: HttpContext) {
     const payload = await request.validateUsing(appValidator)
 
-    const { appstreamIdAliases, pkgNames, name, summary, ...attributes } = payload
-    const app = await App.create({ ...attributes, deprecated: attributes.deprecated ?? false })
+    const {
+      appstreamIdAliases,
+      pkgNames,
+      name,
+      summary,
+      sourceRepo,
+      sourcePlatform,
+      ...attributes
+    } = payload
+    const source = appSource(
+      sourceRepo || appStreamFields(attributes.appstreamContent ?? '')?.sourceRepo,
+    )
+    const app = await App.create({
+      ...attributes,
+      ...source,
+      sourcePlatform: sourcePlatform === undefined ? source.sourcePlatform : sourcePlatform,
+      deprecated: attributes.deprecated ?? false,
+    })
     await this.syncAliases(app, appstreamIdAliases)
     await this.syncPkgNames(app, pkgNames)
     await replaceTranslations(app, name, summary)
@@ -208,9 +225,25 @@ export default class AppsController {
     const app = await App.findOrFail(params.id)
     const payload = await request.validateUsing(appValidator, { meta: { appId: app.id } })
 
-    const { appstreamIdAliases, pkgNames, name, summary, ...attributes } = payload
+    const {
+      appstreamIdAliases,
+      pkgNames,
+      name,
+      summary,
+      sourceRepo,
+      sourcePlatform,
+      ...attributes
+    } = payload
     const deprecatedChanged =
       attributes.deprecated !== undefined && attributes.deprecated !== app.deprecated
+    if (attributes.version !== app.version) app.releasedAt = null
+    if (sourceRepo !== undefined && sourceRepo !== app.sourceRepo) {
+      app.merge(appSource(sourceRepo))
+    } else if (attributes.appstreamContent !== app.appstreamContent) {
+      const source = appStreamFields(attributes.appstreamContent ?? '')?.sourceRepo
+      if (source) app.merge(appSource(source))
+    }
+    if (sourcePlatform !== undefined) app.sourcePlatform = sourcePlatform
     await app.merge(attributes).save()
     if (deprecatedChanged) await Distro.refreshCounts()
     await this.syncAliases(app, appstreamIdAliases)

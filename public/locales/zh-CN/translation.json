@@ -217,6 +217,10 @@
     "deprecatedNotice": "该应用已弃用。"
   },
   "form": {
+    "sourceRepo": "源代码仓库地址",
+    "sourcePlatform": "源代码平台",
+    "sourcePlatformAutomatic": "自动",
+    "sourcePlatformHint": "检查版本需要与所选平台匹配的受支持主机。",
     "saveError": "无法保存应用",
     "icon": "图标",
     "iconDrop": "拖入或点击上传",

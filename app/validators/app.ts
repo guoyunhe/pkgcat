@@ -15,6 +15,7 @@ import {
 } from '#utils/query_params'
 
 import { isProgrammingLanguageCode } from '../../shared/programming_languages.js'
+import { sourcePlatforms } from '../../shared/source_platforms.js'
 
 type LocalizedText = Record<string, string>
 
@@ -216,6 +217,8 @@ export const appValidator = vine.create({
     .use(knownProgrammingLanguage())
     .nullable(),
   homepage: vine.string().parse(emptyToNull).trim().maxLength(255).nullable(),
+  sourceRepo: vine.string().parse(emptyToNull).trim().maxLength(255).nullable().optional(),
+  sourcePlatform: vine.enum(sourcePlatforms).nullable().optional(),
   appstreamId: vine
     .string()
     .parse(emptyToNull)

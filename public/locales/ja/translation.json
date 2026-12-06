@@ -210,6 +210,10 @@
     "noPackages": "利用できるパッケージがありません。"
   },
   "form": {
+    "sourceRepo": "ソースリポジトリの URL",
+    "sourcePlatform": "ソースプラットフォーム",
+    "sourcePlatformAutomatic": "自動",
+    "sourcePlatformHint": "リリースの確認には、選択したプラットフォームに対応するホストが必要です。",
     "saveError": "アプリを保存できません",
     "icon": "アイコン",
     "iconDrop": "ドロップまたはクリックしてアップロード",

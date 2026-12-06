@@ -210,6 +210,10 @@
     "noPackages": "Nessun pacchetto disponibile."
   },
   "form": {
+    "sourceRepo": "URL del repository sorgente",
+    "sourcePlatform": "Piattaforma sorgente",
+    "sourcePlatformAutomatic": "Automatica",
+    "sourcePlatformHint": "Il controllo delle versioni richiede un host supportato corrispondente alla piattaforma scelta.",
     "saveError": "Impossibile salvare l’applicazione",
     "icon": "Icona",
     "iconDrop": "Trascina o fai clic per caricare",

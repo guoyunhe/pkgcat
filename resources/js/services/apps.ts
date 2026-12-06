@@ -20,6 +20,8 @@ export type AppPayload = {
   license?: string
   programmingLanguage?: string
   homepage?: string
+  sourceRepo?: string
+  sourcePlatform?: string | null
   appstreamId?: string
   /** Historical AppStream IDs of the application; omitted keeps the stored aliases. */
   appstreamIdAliases?: string[]
@@ -168,6 +170,8 @@ export type AppStreamFields = {
   version: string | null
   license: string | null
   homepage: string | null
+  sourcePlatform: string | null
+  sourceRepo: string | null
   appstreamId: string | null
 }
 
