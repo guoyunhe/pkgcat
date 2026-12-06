@@ -195,6 +195,17 @@
     "nextScreenshot": "Captura de ecrã seguinte",
     "goToScreenshot": "Ir para a captura de ecrã {{index}}",
     "sources": "Fontes",
+    "urlTypes": {
+      "homepage": "Página inicial",
+      "bugtracker": "Reportar um erro",
+      "faq": "Perguntas frequentes",
+      "help": "Ajuda",
+      "donation": "Doar",
+      "translate": "Traduzir",
+      "contact": "Contacto",
+      "vcs-browser": "Código-fonte",
+      "contribute": "Contribuir"
+    },
     "appstreamMetadata": "Metadados do AppStream",
     "noPackages": "Nenhum pacote disponível."
   },

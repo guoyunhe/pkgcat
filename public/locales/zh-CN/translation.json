@@ -199,6 +199,17 @@
     "nextScreenshot": "下一张截图",
     "goToScreenshot": "第 {{index}} 张截图",
     "sources": "来源",
+    "urlTypes": {
+      "homepage": "主页",
+      "bugtracker": "报告问题",
+      "faq": "常见问题",
+      "help": "帮助",
+      "donation": "捐赠",
+      "translate": "翻译",
+      "contact": "联系",
+      "vcs-browser": "源代码",
+      "contribute": "参与贡献"
+    },
     "appstreamMetadata": "AppStream 元数据",
     "noPackages": "暂无可用软件包。",
     "distros": "支持的发行版",

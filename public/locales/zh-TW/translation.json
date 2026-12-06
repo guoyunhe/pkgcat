@@ -196,6 +196,17 @@
     "nextScreenshot": "下一張截圖",
     "goToScreenshot": "第 {{index}} 張截圖",
     "sources": "來源",
+    "urlTypes": {
+      "homepage": "首頁",
+      "bugtracker": "回報問題",
+      "faq": "常見問題",
+      "help": "說明",
+      "donation": "捐款",
+      "translate": "翻譯",
+      "contact": "聯絡",
+      "vcs-browser": "原始碼",
+      "contribute": "參與貢獻"
+    },
     "appstreamMetadata": "AppStream 中繼資料",
     "noPackages": "尚無可用的軟體套件。"
   },

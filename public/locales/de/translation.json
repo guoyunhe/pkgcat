@@ -195,6 +195,17 @@
     "nextScreenshot": "Nächster Screenshot",
     "goToScreenshot": "Zu Screenshot {{index}} springen",
     "sources": "Quellen",
+    "urlTypes": {
+      "homepage": "Webseite",
+      "bugtracker": "Fehler melden",
+      "faq": "FAQ",
+      "help": "Hilfe",
+      "donation": "Spenden",
+      "translate": "Übersetzen",
+      "contact": "Kontakt",
+      "vcs-browser": "Quellcode",
+      "contribute": "Mitwirken"
+    },
     "appstreamMetadata": "AppStream-Metadaten",
     "noPackages": "Keine Pakete verfügbar."
   },

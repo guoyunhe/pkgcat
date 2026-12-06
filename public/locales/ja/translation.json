@@ -195,6 +195,17 @@
     "nextScreenshot": "次のスクリーンショット",
     "goToScreenshot": "スクリーンショット {{index}} へ移動",
     "sources": "ソース",
+    "urlTypes": {
+      "homepage": "ホームページ",
+      "bugtracker": "問題を報告",
+      "faq": "よくある質問",
+      "help": "ヘルプ",
+      "donation": "寄付",
+      "translate": "翻訳",
+      "contact": "お問い合わせ",
+      "vcs-browser": "ソースコード",
+      "contribute": "貢献"
+    },
     "appstreamMetadata": "AppStream メタデータ",
     "noPackages": "利用できるパッケージがありません。"
   },

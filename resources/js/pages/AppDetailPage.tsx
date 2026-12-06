@@ -44,6 +44,7 @@ import {
   resolveDescription,
   selectScreenshots,
 } from '../utils/appstream'
+import { appStreamLinks } from '../utils/appStreamLinks'
 import { appTypeIcon, appTypeKey } from '../utils/appTypes'
 import { formatPkgNameMapping } from '../utils/pkgNames'
 
@@ -115,6 +116,7 @@ export default function AppDetailPage() {
   const name = localized(app.name, i18n.language)
   const description = resolveDescription(component, i18n.language)
   const screenshots = selectScreenshots(component?.screenshots ?? [], i18n.language)
+  const links = appStreamLinks(component?.urls ?? [], app.homepage)
   const isAdmin = user?.role === 'admin'
 
   function remove() {
@@ -298,49 +300,54 @@ export default function AppDetailPage() {
         </section>
       )}
 
-      {(app.homepage || app.appstreamUrl || app.desktopUrl) && (
-        <section className={styles.sources}>
-          <Title order={2}>{t('detail.sources')}</Title>
-          <Group gap='xs'>
-            {app.homepage && (
+      <section className={styles.sources}>
+        <Title order={2}>{t('detail.sources')}</Title>
+        <Group gap='xs'>
+          {links.map(({ type, url }) =>
+            url ? (
               <Button
                 component='a'
-                href={app.homepage}
+                href={url}
+                key={`${type}:${url}`}
                 rel='noreferrer'
                 target='_blank'
                 rightSection={<ArrowSquareOutIcon size={18} />}
                 variant='default'
               >
-                {t('common.homepage')}
+                {t(`detail.urlTypes.${type}`)}
               </Button>
-            )}
-            {app.appstreamUrl && (
-              <Button
-                component='a'
-                href={app.appstreamUrl}
-                rel='noreferrer'
-                target='_blank'
-                rightSection={<ArrowSquareOutIcon size={18} />}
-                variant='default'
-              >
-                {t('detail.appstreamMetadata')}
+            ) : (
+              <Button disabled key={type} variant='default'>
+                {t(`detail.urlTypes.${type}`)}
               </Button>
-            )}
-            {app.desktopUrl && (
-              <Button
-                component='a'
-                href={app.desktopUrl}
-                rel='noreferrer'
-                target='_blank'
-                rightSection={<ArrowSquareOutIcon size={18} />}
-                variant='default'
-              >
-                {t('common.desktopEntry')}
-              </Button>
-            )}
-          </Group>
-        </section>
-      )}
+            ),
+          )}
+          {app.appstreamUrl && (
+            <Button
+              component='a'
+              href={app.appstreamUrl}
+              rel='noreferrer'
+              target='_blank'
+              rightSection={<ArrowSquareOutIcon size={18} />}
+              variant='default'
+            >
+              {t('detail.appstreamMetadata')}
+            </Button>
+          )}
+          {app.desktopUrl && (
+            <Button
+              component='a'
+              href={app.desktopUrl}
+              rel='noreferrer'
+              target='_blank'
+              rightSection={<ArrowSquareOutIcon size={18} />}
+              variant='default'
+            >
+              {t('common.desktopEntry')}
+            </Button>
+          )}
+        </Group>
+      </section>
 
       {app.addons.length > 0 && (
         <section className={styles.sources}>
