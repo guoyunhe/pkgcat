@@ -132,7 +132,7 @@ export default function DistroFormPage() {
         <Button
           leftSection={<XIcon size={18} />}
           variant='default'
-          onClick={() => navigate('/distros')}
+          onClick={() => navigate(distroId ? `/distros/${distroId}` : '/distros')}
         >
           {t('common.cancel')}
         </Button>

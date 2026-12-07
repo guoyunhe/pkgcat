@@ -258,7 +258,7 @@ export default function AppFormPage() {
         <Button
           leftSection={<XIcon size={18} />}
           variant='default'
-          onClick={() => navigate('/apps')}
+          onClick={() => navigate(appId ? `/apps/${appId}` : '/apps')}
         >
           {t('common.cancel')}
         </Button>

@@ -156,7 +156,7 @@ export default function PkgFormPage() {
         <Button
           leftSection={<XIcon size={18} />}
           variant='default'
-          onClick={() => navigate('/pkgs')}
+          onClick={() => navigate(pkgId ? `/pkgs/${pkgId}` : '/pkgs')}
         >
           {t('common.cancel')}
         </Button>

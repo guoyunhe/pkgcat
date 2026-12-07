@@ -119,7 +119,7 @@ export default function RepoFormPage() {
         <Button
           leftSection={<XIcon size={18} />}
           variant='default'
-          onClick={() => navigate('/repos')}
+          onClick={() => navigate(repoId ? `/repos/${repoId}` : '/repos')}
         >
           {t('common.cancel')}
         </Button>
