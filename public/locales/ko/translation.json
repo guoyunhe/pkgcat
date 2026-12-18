@@ -37,6 +37,7 @@
     "type": "유형",
     "packageFormat": "패키지 형식",
     "version": "버전",
+    "releaseDate": "출시일",
     "summary": "요약",
     "license": "라이선스",
     "programmingLanguage": "프로그래밍 언어",

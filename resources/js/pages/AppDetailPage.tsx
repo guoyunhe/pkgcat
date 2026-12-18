@@ -46,6 +46,7 @@ import {
 } from '../utils/appstream'
 import { appStreamLinks } from '../utils/appStreamLinks'
 import { appTypeIcon, appTypeKey } from '../utils/appTypes'
+import { formatDate } from '../utils/format'
 import { formatPkgNameMapping } from '../utils/pkgNames'
 
 import styles from './AppDetailPage.module.css'
@@ -236,6 +237,12 @@ export default function AppDetailPage() {
         <DataList.Item>
           <DataList.ItemLabel>{t('common.version')}</DataList.ItemLabel>
           <DataList.ItemValue>{app.version ?? t('common.notSpecified')}</DataList.ItemValue>
+        </DataList.Item>
+        <DataList.Item>
+          <DataList.ItemLabel>{t('common.releaseDate')}</DataList.ItemLabel>
+          <DataList.ItemValue>
+            {app.releasedAt ? formatDate(app.releasedAt, i18n.language) : '—'}
+          </DataList.ItemValue>
         </DataList.Item>
         <DataList.Item>
           <DataList.ItemLabel>{t('common.license')}</DataList.ItemLabel>

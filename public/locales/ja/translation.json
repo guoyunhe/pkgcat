@@ -37,6 +37,7 @@
     "type": "種類",
     "packageFormat": "パッケージ形式",
     "version": "バージョン",
+    "releaseDate": "リリース日",
     "summary": "概要",
     "license": "ライセンス",
     "programmingLanguage": "プログラミング言語",

@@ -38,6 +38,7 @@
     "deprecated": "已弃用",
     "packageFormat": "包格式",
     "version": "版本",
+    "releaseDate": "发布日期",
     "summary": "简介",
     "license": "许可证",
     "programmingLanguage": "编程语言",

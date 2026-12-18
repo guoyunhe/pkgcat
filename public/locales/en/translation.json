@@ -38,6 +38,7 @@
     "deprecated": "Deprecated",
     "packageFormat": "Package format",
     "version": "Version",
+    "releaseDate": "Release date",
     "summary": "Summary",
     "license": "License",
     "programmingLanguage": "Programming language",

@@ -37,6 +37,7 @@
     "type": "類型",
     "packageFormat": "套件格式",
     "version": "版本",
+    "releaseDate": "發行日期",
     "summary": "簡介",
     "license": "授權條款",
     "programmingLanguage": "程式語言",

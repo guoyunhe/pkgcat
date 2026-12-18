@@ -37,6 +37,7 @@
     "type": "Tipo",
     "packageFormat": "Formato dei pacchetti",
     "version": "Versione",
+    "releaseDate": "Data di pubblicazione",
     "summary": "Riassunto",
     "license": "Licenza",
     "programmingLanguage": "Linguaggio di programmazione",
