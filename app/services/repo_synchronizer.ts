@@ -14,6 +14,7 @@ import RepoAppstreamExtractor, {
   appstreamHomepage,
   appstreamIdVariants,
   canonicalAppstreamId,
+  appstreamReleasedAt,
   appstreamVersion,
   canonicalAppType,
   desktopAppTypes,
@@ -359,10 +360,19 @@ export default class RepoSynchronizer {
           appstreamVersionIsNewer(current, appstreamVersion(entry.component)))
       if (!imported) {
         result.skipped += 1
+        // A catalog that announces the version an application already carries still has the date
+        // of that release, which completes an application imported without one
+        const version = appstreamVersion(entry.component)
+        const releasedAt = appstreamReleasedAt(entry.component)
+        if (version && releasedAt && !app.releasedAt && app.version === version) {
+          app.releasedAt = releasedAt
+          await app.save()
+        }
       } else {
         const source = appstreamSource(entry.component)
         const version = appstreamVersion(entry.component)
-        if (app.version !== version) app.releasedAt = null
+        const releasedAt = appstreamReleasedAt(entry.component)
+        if (app.version !== version || !app.releasedAt) app.releasedAt = releasedAt
         app.merge({
           type: canonicalAppType(entry.component.type),
           version,
@@ -627,6 +637,7 @@ export default class RepoSynchronizer {
             appstreamId: component.appstreamId,
             type: canonicalAppType(extracted.component.type),
             version: appstreamVersion(extracted.component),
+            releasedAt: appstreamReleasedAt(extracted.component),
             license: extracted.component.projectLicense ?? null,
             homepage: appstreamHomepage(extracted.component),
             ...appstreamSource(extracted.component),
@@ -644,7 +655,8 @@ export default class RepoSynchronizer {
         ) {
           const source = appstreamSource(extracted.component)
           const version = appstreamVersion(extracted.component)
-          if (app.version !== version) app.releasedAt = null
+          const releasedAt = appstreamReleasedAt(extracted.component)
+          if (app.version !== version || !app.releasedAt) app.releasedAt = releasedAt
           await app.merge({
             type: canonicalAppType(extracted.component.type),
             version,

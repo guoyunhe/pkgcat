@@ -10,6 +10,7 @@ import {
   type UrlType,
 } from '@guoyunhe/appstream'
 import { XMLBuilder, XMLParser } from 'fast-xml-parser'
+import { DateTime } from 'luxon'
 import sharp from 'sharp'
 import { parse as parseYaml } from 'yaml'
 
@@ -120,6 +121,24 @@ export function iconKey(icon: AppstreamIcon) {
 /** Latest version the component announces (`<releases><release/>`), or `null` when it has none. */
 export function appstreamVersion(component: Component) {
   return component.releases?.items[0]?.version.trim() || null
+}
+
+/**
+ * Release date the component announces for its latest release, or `null` when it announces none.
+ * The `timestamp` attribute takes precedence over `date`, as the AppStream specification says.
+ */
+export function appstreamReleasedAt(component: Component): DateTime | null {
+  const release = component.releases?.items[0]
+  if (!release) return null
+
+  if (release.timestamp !== undefined) {
+    const fromTimestamp = DateTime.fromSeconds(release.timestamp, { zone: 'utc' })
+    if (fromTimestamp.isValid) return fromTimestamp
+  }
+
+  if (!release.date) return null
+  const fromDate = DateTime.fromISO(release.date, { zone: 'utc' })
+  return fromDate.isValid ? fromDate : null
 }
 
 /** Homepage the component declares, or `null` when it declares none. */
@@ -254,7 +273,9 @@ type Dep11Record = {
    * Releases of the component. DEP-11 is YAML, so a version is only text when the document writes
    * it as text: `49.0` written unquoted is the number `49` to a YAML parser.
    */
-  Releases?: { version?: unknown } | Array<{ version?: unknown }>
+  Releases?:
+    | { version?: unknown; date?: unknown; unix_timestamp?: unknown }
+    | Array<{ version?: unknown; date?: unknown; unix_timestamp?: unknown }>
 }
 
 /**
@@ -299,11 +320,15 @@ function dep11Categories(value: string | string[] | undefined): string[] {
   return [...new Set(codes)]
 }
 
+/** Release DEP-11 announces first, or `undefined` when it announces none. */
+function dep11Release(record: Dep11Record) {
+  const releases = record.Releases
+  return Array.isArray(releases) ? releases[0] : releases
+}
+
 /** Version of the release DEP-11 announces first, or `null` when it announces none. */
 function dep11Version(record: Dep11Record) {
-  const releases = record.Releases
-  const release = Array.isArray(releases) ? releases[0] : releases
-  return dep11Text(release?.version) || null
+  return dep11Text(dep11Release(record)?.version) || null
 }
 
 /** Icons DEP-11 declares as cached, which name a file in the AppStream icon archive. */
@@ -869,7 +894,10 @@ export default class RepoAppstreamExtractor {
     }
 
     const categories = dep11Categories(record.Categories)
+    const release = dep11Release(record)
     const version = dep11Version(record)
+    const date = dep11Text(release?.date) || null
+    const timestamp = dep11Number(release?.unix_timestamp)
     const icon = dep11Icons(record)
 
     const component: Record<string, unknown> = {
@@ -884,7 +912,15 @@ export default class RepoAppstreamExtractor {
       url: Object.entries(record.Url ?? {})
         .filter(([, value]) => typeof value === 'string' && value.trim())
         .map(([type, value]) => ({ '#text': value, '@_type': type })),
-      releases: version ? { release: { '@_version': version } } : undefined,
+      releases: version
+        ? {
+            release: {
+              '@_version': version,
+              '@_date': date ?? undefined,
+              '@_timestamp': timestamp ?? undefined,
+            },
+          }
+        : undefined,
       icon:
         icon.length > 0
           ? icon.map((entry) => ({
